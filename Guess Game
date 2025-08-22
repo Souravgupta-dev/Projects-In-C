@@ -1,0 +1,26 @@
+#include<stdio.h>
+#include<time.h>
+#include<stdlib.h>
+int main(){
+    int user_choice,comp_choice,try=0;
+    srand(time(0));
+    comp_choice= rand()%101;
+    printf("Enter Your Guessed Number =");
+    scanf("%d",&user_choice);
+    while(user_choice!=comp_choice){
+        
+        if (user_choice> comp_choice){
+            printf("Guessed Higher go low..Try Again \n");
+            printf("Enter Your Guessed Number =");
+            scanf("%d",&user_choice);
+        }else if(user_choice<comp_choice){
+            printf("Guessed Lower Go Higher..Try Again \n");
+            printf("Enter Your Guessed Number =");
+            scanf("%d",&user_choice);
+        }
+        try +=1;
+    }
+    printf("THE TOTAL TRY= %d.\n",try);
+    printf("CONGRATS YOU GUESSED CORRECT...\n");
+    return 0;
+}
