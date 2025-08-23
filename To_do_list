@@ -1,0 +1,56 @@
+#include<stdio.h>
+#include<string.h> 
+typedef struct list{
+    char work[100];
+    char status[100];
+}l;
+int main(){
+    int seq=1;
+    int i=0,j=0,k=1;
+    l add[100];
+    while(seq!=0){
+        printf("Enter Your Work=");
+        fgets(add[i].work,100,stdin);
+
+        printf("Enter The Status =");
+        fgets(add[i].status,100,stdin);
+        i++;
+        printf("TO ADD ENTER 1 OR 0 TO EXIT!!\n");
+        scanf("%d",&seq);
+        getchar();
+    }
+    int count=i;
+    printf("The List Contains:\n");
+    while(i!=0){
+        printf("%d. WORK=%s \n",k,add[j].work);
+        printf("STATUS=%s \n",add[j].status);
+        j++;
+        i--;
+        k++;
+    }
+    i,j=0;
+    k=1;
+    char check;
+    printf("To Delete Any Work Enter Y| N For No=");
+    scanf("%c",&check);
+    int index;
+    switch(check){
+        case 'Y':
+            printf("Enter The SLno  To Delete\n");
+            scanf("%d",&index);
+            strcpy(add[index-1].work,"DELETE");
+            strcpy(add[index-1].status,"DELETE");
+            while(count!=0){
+            printf("%d. WORK=%s \n",k,add[j].work);
+            printf("STATUS=%s \n",add[j].status);
+            j++;
+            count--;
+            k++;
+        }
+        case 'N':
+            break;
+        default:
+            printf("ERROR!");    
+    }
+    return 0;
+}
